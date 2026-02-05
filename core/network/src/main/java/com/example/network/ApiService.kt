@@ -1,6 +1,7 @@
 package com.example.network
 
 import com.example.network.dto.FootballApiResponse
+import com.example.network.dto.LeagueApiResponse
 import retrofit2.http.GET
 import retrofit2.http.Query
 
@@ -14,5 +15,8 @@ interface ApiService {
         @Query("to") toDate: String
     ): FootballApiResponse
 
-    suspend fun getLeagueList()
+    @GET("Leagues")
+    suspend fun getLeagueList(
+        @Query("key") key: String = ApiConfig.API_KEY
+    ): LeagueApiResponse
 }
