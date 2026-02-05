@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "ItmoOlympMobile"
 include(":app")
- 
+include(":core:network")
