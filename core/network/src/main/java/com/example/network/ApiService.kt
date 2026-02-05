@@ -7,10 +7,12 @@ import retrofit2.http.Query
 interface ApiService {
 
     @GET("Games/list")
-    suspend fun getWeather(
+    suspend fun getUpcomingMatches(
         @Query("key") key: String = ApiConfig.API_KEY,
         @Query("upcoming") isUpcoming: Boolean = true,
         @Query("from") fromDate: String,
         @Query("to") toDate: String
     ): FootballApiResponse
+
+    suspend fun getLeagueList()
 }

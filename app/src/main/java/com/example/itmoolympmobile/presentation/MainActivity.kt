@@ -1,4 +1,4 @@
-package com.example.itmoolympmobile
+package com.example.itmoolympmobile.presentation
 
 import android.os.Build
 import android.os.Bundle
@@ -15,17 +15,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.lifecycleScope
+import com.example.itmoolympmobile.presentation.upcuming.UpcomingScreen
 import com.example.itmoolympmobile.ui.theme.ItmoOlympMobileTheme
 import com.example.itmoolympmobile.util.TimeUtil
 import com.example.network.ApiService
 import com.example.network.dto.FootballApiResponse
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.util.Date
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -38,21 +34,16 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ItmoOlympMobileTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                UpcomingScreen()
             }
         }
 
 
-        lateinit var response: FootballApiResponse
-        lifecycleScope.launch {
-            response = api.getWeather(fromDate = TimeUtil.date, toDate = TimeUtil.toDate)
-            Log.d("MainActivity", "onCreate: ${response}")
-        }
+//        lateinit var response: FootballApiResponse
+//        lifecycleScope.launch {
+//            response = api.getMatches(fromDate = TimeUtil.date, toDate = TimeUtil.toDate)
+//            Log.d("MainActivity", "onCreate: ${response}")
+//        }
     }
 }
 
