@@ -1,0 +1,16 @@
+package com.example.network
+
+import com.example.network.dto.FootballApiResponse
+import retrofit2.http.GET
+import retrofit2.http.Query
+
+interface ApiService {
+
+    @GET("Games/list")
+    suspend fun getWeather(
+        @Query("key") key: String = ApiConfig.API_KEY,
+        @Query("upcoming") isUpcoming: Boolean = true,
+        @Query("from") fromDate: String,
+        @Query("to") toDate: String
+    ): FootballApiResponse
+}
